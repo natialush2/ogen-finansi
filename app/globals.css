@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------- Fonts (local, SIL OFL 1.1: public/fonts/OFL-*.txt) ---------- */
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-display:swap;src:url('/fonts/ibm-plex-sans-hebrew-hebrew-500.woff2') format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:500;font-display:swap;src:url('/fonts/ibm-plex-sans-hebrew-latin-500.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:700;font-display:swap;src:url('/fonts/ibm-plex-sans-hebrew-hebrew-700.woff2') format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'IBM Plex Sans Hebrew';font-weight:700;font-display:swap;src:url('/fonts/ibm-plex-sans-hebrew-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Assistant';font-weight:400;font-display:swap;src:url('/fonts/assistant-hebrew-400.woff2') format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Assistant';font-weight:400;font-display:swap;src:url('/fonts/assistant-latin-400.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Assistant';font-weight:700;font-display:swap;src:url('/fonts/assistant-hebrew-700.woff2') format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Assistant';font-weight:700;font-display:swap;src:url('/fonts/assistant-latin-700.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Playpen Sans Hebrew';font-weight:500;font-display:swap;src:url('/fonts/playpen-sans-hebrew-hebrew-500.woff2') format('woff2')}
+
+/* ---------- Tokens (design-system/tokens.css, approved 18.12.2026) ---------- */
+:root{
+  --morning:#f4f7f1; --depth:#0c1205; --moss:#4a6a1c; --moss-deep:#3d5917; --sprout:#c9e1b2;
+  --stone:#5b6356; --line:#c5cdbd; --white:#ffffff; --hairline:#e3e8dd;
+  /* dark-surface shades, derived from --depth and --stone */
+  --depth-2:#151d0c; --dark-line:#2c3523; --dark-field:#3a4530; --dark-edge:#56614c; --on-dark-muted:#b9c3b0; --moss-ink:#33402a;
+  --bg:var(--morning); --fg:var(--depth); --accent:var(--moss);
+
+  --font-heading:'IBM Plex Sans Hebrew','Assistant',system-ui,sans-serif;
+  --font-body:'Assistant','IBM Plex Sans Hebrew',system-ui,sans-serif;
+  --font-hand:'Playpen Sans Hebrew','Assistant',cursive;
+
+  --fs-giant:clamp(2.75rem,6.5vw + 1rem,6rem);
+  --fs-title:clamp(2rem,3vw + 1rem,3.25rem);
+  --fs-sub:clamp(1.25rem,1vw + 1rem,1.625rem);
+  --fs-text:clamp(1.0625rem,.25vw + 1rem,1.1875rem);
+  --fs-tiny:.875rem;
+
+  --section:clamp(72px,8vw,120px);
+  --r-pill:999px; --r-card:16px; --r-field:12px; --r-media:24px;
+  --shadow-hover:0 8px 24px rgba(74,106,28,.22);
+  --ease-calm:cubic-bezier(.22,.61,.36,1); --t-calm:480ms;
+  --ease-press:cubic-bezier(.3,.7,.4,1); --t-press:160ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html{-webkit-tap-highlight-color:transparent;scrollbar-color:var(--line) var(--morning);caret-color:var(--moss);scroll-behavior:smooth;scroll-padding-top:88px;scroll-padding-bottom:5rem;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:var(--fs-text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--font-heading);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--sprout);color:var(--depth)}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:var(--sprout)}
+.num{font-family:var(--font-heading);font-variant-numeric:tabular-nums lining-nums}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+.wrap{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(20px,3vw,40px)}
+.section{padding-block:var(--section)}
+.dark{background:var(--depth);color:var(--morning)}
+.dark .muted{color:var(--on-dark-muted)}
+.muted{color:var(--stone)}
+.measure{max-width:62ch}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.skip{position:absolute;inset-inline-start:-9999px;top:12px;z-index:100;background:var(--depth);color:var(--morning);padding:10px 16px;border-radius:8px}
+.skip:focus{inset-inline-start:12px}
+
+/* Eyebrow with the coin dot */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--moss);letter-spacing:.01em}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.dark .eyebrow{color:var(--sprout)}
+.h-giant{font-size:var(--fs-giant);letter-spacing:-.02em;line-height:1.04}
+.h-title{font-size:var(--fs-title);letter-spacing:-.015em}
+.h-sub{font-size:var(--fs-sub);font-weight:700}
+.accent{color:var(--moss)} .dark .accent{color:var(--sprout)}
+.dot{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--moss);margin-inline-start:.06em;vertical-align:baseline}
+.dark .dot{background:var(--sprout)}
+.hand{font-family:var(--font-hand);font-weight:500}
+
+/* ---------- Buttons (pill only for buttons and chips) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:var(--r-pill);border:0;cursor:pointer;
+  font:700 17px/1.2 var(--font-body);text-decoration:none;white-space:nowrap;background:var(--moss);color:var(--morning);
+  transition:background var(--t-press) var(--ease-press),box-shadow var(--t-press) var(--ease-press),transform var(--t-press) var(--ease-press)}
+.btn .ar{display:inline-block;transition:transform var(--t-press) var(--ease-press)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--moss-deep);box-shadow:var(--shadow-hover)}
+.btn:hover .ar{transform:translateX(-5px)}}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn:focus-visible{outline:2px solid var(--moss);outline-offset:3px;box-shadow:0 0 0 6px var(--sprout)}
+.btn[disabled]{background:var(--line);color:var(--stone);cursor:not-allowed;box-shadow:none}
+.btn-ghost{background:transparent;color:var(--moss);box-shadow:inset 0 0 0 1.5px var(--moss)}
+@media (hover:hover) and (pointer:fine){.btn-ghost:hover{background:var(--sprout);box-shadow:inset 0 0 0 1.5px var(--moss)}}
+.btn-sm{min-height:44px;padding:10px 20px;font-size:15px}
+.dark .btn{background:var(--sprout);color:var(--depth)}
+@media (hover:hover) and (pointer:fine){.dark .btn:hover{background:#b7d59b}}
+.dark .btn:focus-visible{outline-color:var(--sprout);box-shadow:0 0 0 6px rgba(201,225,178,.35)}
+.link{font-weight:700;color:var(--moss);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.dark .link{color:var(--sprout)}
+
+/* ---------- Reveal (one calm entry, then still) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity var(--t-calm) var(--ease-calm),transform 700ms var(--ease-calm)}
+  .js [data-reveal].in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
