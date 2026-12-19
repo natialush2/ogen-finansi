@@ -2,13 +2,14 @@
 # Builds the static preview for GitHub Pages and pushes it to the gh-pages branch.
 # The preview has no server: /api/lead is set aside during the build and the form hands leads over in WhatsApp.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
 REPO="${REPO:-ogen-finansi}"
 BASE="/$REPO"
 
 mkdir -p .pages-tmp
 mv app/api .pages-tmp/api
-trap 'mv .pages-tmp/api app/api; rmdir .pages-tmp' EXIT
+trap 'mv "$ROOT/.pages-tmp/api" "$ROOT/app/api"; rmdir "$ROOT/.pages-tmp"' EXIT
 
 rm -rf out
 PAGES=1 NEXT_PUBLIC_PREVIEW=1 NEXT_PUBLIC_BASE_PATH="$BASE" npx next build
