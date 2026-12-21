@@ -1,0 +1,5 @@
+:HL["/ogen-finansi/_next/static/chunks/1svjqde44qul2.css","style"]
+:HL["/ogen-finansi/fonts/ibm-plex-sans-hebrew-hebrew-700.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"privacy","h":64,"c":"$Q2"}]]
+0:{"b":"WV6zks8SOSbYeC5qP-HED","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
